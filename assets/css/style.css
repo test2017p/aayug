@@ -1,0 +1,221 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #12355b;
+    --primary-dark: #0b2545;
+    --accent: #f6ae2d;
+    --accent-dark: #d5890f;
+    --muted: #f5f7fb;
+    --text: #102a43;
+    --text-muted: #52606d;
+    --border: #e1e8f0;
+    --radius: 14px;
+    --shadow-soft: 0 8px 22px rgba(16, 42, 67, 0.08);
+}
+
+body {
+    font-family: 'Manrope', sans-serif;
+    color: var(--text);
+    background: #f7f9fc;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: 'Fraunces', serif;
+}
+
+.navbar-brand {
+    letter-spacing: 0.5px;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    box-shadow: 0 6px 18px rgba(16, 42, 67, 0.12);
+}
+
+.navbar .nav-link {
+    position: relative;
+    padding-bottom: 0.35rem;
+}
+
+.navbar .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.2s ease;
+}
+
+.navbar .nav-link:hover::after,
+.navbar .nav-link:focus::after {
+    width: 100%;
+}
+
+.navbar .nav-link.dropdown-toggle,
+.navbar .nav-link[href$="/student-login.php"] {
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 999px;
+    padding: 0.4rem 1rem;
+    margin-right: 0.5rem;
+}
+
+.navbar .nav-link[href$="/admin/login.php"] {
+    background: var(--accent);
+    color: #2c1e00;
+    border-radius: 999px;
+    padding: 0.4rem 1rem;
+}
+
+.navbar .nav-link[href$="/admin/login.php"]:hover {
+    background: var(--accent-dark);
+    color: #fff;
+}
+
+.hero {
+    background: linear-gradient(180deg, #f9fbff, #eef3f8);
+    color: var(--text);
+    padding: 96px 0;
+}
+
+.hero .btn {
+    background: var(--primary);
+    border: none;
+    color: #fff;
+    box-shadow: 0 10px 18px rgba(18, 53, 91, 0.18);
+}
+
+.hero .btn:hover {
+    background: var(--primary-dark);
+    color: #fff;
+}
+
+.hero .btn-outline-light {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.hero .btn-outline-light:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.hero .lead {
+    color: var(--text-muted);
+    max-width: 520px;
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card .btn {
+    border-radius: 999px;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(16, 42, 67, 0.12);
+}
+
+.highlight {
+    background: var(--muted);
+    border-radius: var(--radius);
+    padding: 28px;
+    border: 1px solid var(--border);
+}
+
+.testimonial {
+    background: #fff;
+    border-left: 5px solid var(--accent);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.footer {
+    background: #0b2545;
+    color: #e6effa;
+    padding: 40px 0 24px;
+}
+
+.footer a {
+    color: #dbe7f5;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: var(--accent);
+}
+
+.form-control, .form-select {
+    border-radius: 10px;
+    border-color: var(--border);
+}
+
+.badge-level {
+    background: rgba(246, 174, 45, 0.2);
+    color: #7a4c00;
+    font-weight: 600;
+}
+
+.table thead th {
+    background: #e9f1fb;
+}
+
+.dashboard-card {
+    border-left: 5px solid var(--accent);
+}
+
+.sidebar {
+    background: #102a43;
+    min-height: 100vh;
+}
+
+.sidebar a {
+    color: #d9e2ec;
+    text-decoration: none;
+    display: block;
+    padding: 12px 16px;
+}
+
+.sidebar a:hover, .sidebar a.active {
+    background: #243b53;
+    color: #fff;
+}
+
+.map-frame {
+    width: 100%;
+    height: 280px;
+    border: 0;
+    border-radius: 16px;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    transition-delay: var(--delay, 0s);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 991px) {
+    .hero {
+        padding: 72px 0;
+    }
+}
